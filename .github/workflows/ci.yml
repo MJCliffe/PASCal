@@ -15,7 +15,8 @@ concurrency:
 jobs:
 
   tests:
-    runs-on: ubuntu-latest
+    # Python 3.9 is not available on later versions of Ubuntu
+    runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false
@@ -98,7 +99,8 @@ jobs:
   # that pyproject.toml allows, and checks in a browser that every plot is drawn.
   fresh_install:
     name: Fresh install
-    runs-on: ubuntu-latest
+    # Python 3.9 is not available on later versions of Ubuntu
+    runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false

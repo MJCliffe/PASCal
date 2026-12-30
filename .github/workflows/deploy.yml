@@ -15,7 +15,8 @@ concurrency:
 jobs:
 
   build:
-    runs-on: ubuntu-latest
+    # Python 3.9 is not available on later versions of Ubuntu
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6
       with:
