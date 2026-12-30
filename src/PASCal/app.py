@@ -1,9 +1,13 @@
+import gzip
 import json
 import os
+from functools import lru_cache
 from typing import Tuple
 
 import numpy as np
-from flask import Flask, render_template, request, send_from_directory
+import plotly
+import plotly.offline
+from flask import Flask, Response, render_template, request, send_from_directory
 
 import PASCal.utils
 from PASCal import __version__
@@ -23,11 +27,34 @@ def index():
 
 @app.route("/favicon.ico")
 def favicon():
-    return send_from_directory(
-        os.path.join(app.root_path, "static"),
-        "favicon.ico",
-        mimetype="image/vnd.microsoft.icon",
-    )
+    return send_from_directory(os.path.join(app.root_path, "static"), "PASCal_icon.png")
+
+
+@lru_cache(maxsize=None)
+def _plotly_js() -> Tuple[bytes, bytes]:
+    """The plotly.js that comes with the installed plotly, as it is and compressed."""
+    source = plotly.offline.get_plotlyjs().encode("utf-8")
+    return source, gzip.compress(source)
+
+
+@app.route("/plotly.min.js")
+def plotly_js():
+    """Serve plotly.js. It must be the version that comes with the installed
+    plotly, as other versions can draw blank plots without any error."""
+    source, compressed = _plotly_js()
+    use_gzip = "gzip" in request.accept_encodings
+    response = Response(compressed if use_gzip else source, mimetype="text/javascript")
+    if use_gzip:
+        response.headers["Content-Encoding"] = "gzip"
+    response.headers["Vary"] = "Accept-Encoding"
+    # The address contains the plotly version, so browsers can keep the file.
+    response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    return response
+
+
+@app.context_processor
+def _plotly_version():
+    return {"plotly_version": plotly.__version__}
 
 
 def _parse_data() -> Tuple[np.ndarray, np.ndarray, np.ndarray]:

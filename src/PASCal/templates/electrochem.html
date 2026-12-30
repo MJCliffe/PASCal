@@ -225,7 +225,7 @@
   </main>
 </body>
 
-<script src='https://cdn.plot.ly/plotly-latest.min.js'></script>
+<script src='{{ url_for('plotly_js', v=plotly_version) }}'></script>
 <script type='text/javascript'>
   var PlotIndic = {{ PlotIndicJSON | safe}};
   var PlotVolume = {{ PlotVolumeJSON | safe}};
@@ -233,11 +233,11 @@
   var PlotDeriv = {{ PlotDerivJSON | safe}};
   var PlotResidual = {{ PlotResidualJSON | safe}};
 
-  Plotly.plot('PlotVolume', PlotVolume["data"], PlotVolume["layout"], {{ config | safe }});
-  Plotly.plot('PlotStrain', PlotStrain["data"], PlotStrain["layout"], {{ config | safe }});
-  Plotly.plot('PlotIndic', PlotIndic["data"], PlotIndic["layout"], {{ config | safe }});
-  Plotly.plot('PlotDeriv', PlotDeriv["data"], PlotDeriv["layout"], {{ config | safe }});
-  Plotly.plot('PlotResidual', PlotResidual["data"], PlotResidual["layout"], {{ config | safe }});
+  Plotly.newPlot('PlotVolume', PlotVolume["data"], PlotVolume["layout"], {{ config | safe }});
+  Plotly.newPlot('PlotStrain', PlotStrain["data"], PlotStrain["layout"], {{ config | safe }});
+  Plotly.newPlot('PlotIndic', PlotIndic["data"], PlotIndic["layout"], {{ config | safe }});
+  Plotly.newPlot('PlotDeriv', PlotDeriv["data"], PlotDeriv["layout"], {{ config | safe }});
+  Plotly.newPlot('PlotResidual', PlotResidual["data"], PlotResidual["layout"], {{ config | safe }});
 </script>
 
 </html>

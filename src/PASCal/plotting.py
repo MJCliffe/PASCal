@@ -654,8 +654,7 @@ def plot_indicatrix(
             + "<br>y: %{y:.1f}"
             + "<br>z: %{z:.1f}<extra></extra>",  ### this can be fixed
             colorbar=dict(
-                title=cbar_label,
-                titleside="top",
+                title=dict(text=cbar_label, side="top"),
                 tickmode="array",
                 ticks="outside",
             ),
