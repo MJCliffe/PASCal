@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        python-version: ['3.9', '3.10', '3.11']
+        python-version: ['3.9', '3.10', '3.11', '3.12']
 
     steps:
     - uses: actions/checkout@v6
@@ -94,6 +94,34 @@ jobs:
       with:
         path: site
 
+  # The other tests use the versions in poetry.lock. This one installs PASCal as a user would, with the newest versions
+  # that pyproject.toml allows, and checks in a browser that every plot is drawn.
+  fresh_install:
+    name: Fresh install
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.12']
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v6
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install PASCal and a browser
+      run: |
+        python -m pip install ".[test]" playwright
+        python -m playwright install --with-deps chromium
+
+    - name: Run tests
+      run: |
+        python -m pytest
+
   build:
     name: Test Docker build
     runs-on: ubuntu-latest
@@ -141,7 +169,7 @@ jobs:
     needs: tests
     environment:
       name: "Latest documentation"
-      url: https://mjcliffe.github.io/PASCal
+      url: https://docs.pascal.fihm.co.uk
 
     steps:
     - name: Deploy docs
