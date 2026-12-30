@@ -6,13 +6,13 @@
 
 <a href="https://pascal.fihm.co.uk"><img alt="PASCal" src="https://img.shields.io/badge/try-PASCal-navy?style=flat&color=navy&cacheSeconds=3600&link=https%3A%2F%2Fpascal.fihm.co.uk"></a>
 <a href="https://joss.theoj.org/papers/3bfe66743c9a86f34d3c1b2f17906261"><img alt="JOSS DOI" src="https://joss.theoj.org/papers/3bfe66743c9a86f34d3c1b2f17906261/status.svg"></a>
-<a href="https://docs.pascalapp.co.uk"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-black?style=flat&logoColor=white&logo=bookstack&color=olive&cacheSeconds=3600&link=https%3A%2F%2Fdocs.pascalapp.co.uk"></a>
+<a href="https://docs.pascal.fihm.co.uk"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-black?style=flat&logoColor=white&logo=bookstack&color=olive&cacheSeconds=3600&link=https%3A%2F%2Fdocs.pascal.fihm.co.uk"></a>
 
 </div>
 
 Principal Axis Strain Calculator (PASCal) is a web tool and open source software package designed to help scientists analyse non-ambient lattice parameter data.
 It is written entirely in Python, using plotly to visualise the data, and is also available without installation as a web tool, available at [pascal.fihm.co.uk](https://pascal.fihm.co.uk).
-The code is available at [MJCliffe/PASCal](https://github.com/MJCliffe/PASCal) on GitHub, and the documentation at [docs.pascalapp.co.uk](https://docs.pascalapp.co.uk).
+The code is available at [MJCliffe/PASCal](https://github.com/MJCliffe/PASCal) on GitHub, and the documentation at [docs.pascal.fihm.co.uk](https://docs.pascal.fihm.co.uk).
 Installation instructions can be found [below](#offline-installation), and example Jupyter notebooks showcasing the functionality can be found in `./examples` folder on GitHub, or in the online documentation.
 
 PASCal as designed might not be the most appropriate method for full analysis of your data, so please read the sections below on [errors](#errors), [fitting](#fitting) and [strains](#strain-calculation) if you have particular needs.
@@ -52,7 +52,7 @@ The summary table shows the three principal axes (in crystallographic coordinate
 
 ### Plots
 
-Below the summary tables are the key plots. These interactive plots are generated using plotly. A high resolution png can be saved using the camera button. Any given data series can be hidden by clicking on its symbol in the key and the plot. The raw data for each plot is shown in tables below (including the fitted values) if you wish to replot using different software. The indicatrix is a plot of the expansivity/compressibility tensor, showing its value along each direction. Positive values are blue, negative values are red and exact values can be measured using mouseover.
+Below the summary tables are the key plots. These interactive plots are generated using plotly. A high resolution png can be saved using the camera button. Any given data series can be hidden by clicking on its symbol in the key and the plot. The raw data for each plot is shown in tables below (including the fitted values) if you wish to replot using different software. The indicatrix is a plot of the expansivity/compressibility tensor, showing its value along each direction. Positive values are red, negative values are blue and exact values can be measured using mouseover.
 
 Available plots are (by supported data type, T, P and X):
 
@@ -97,7 +97,7 @@ PASCal calculates finite Lagrangian strains by default. Options to use finite an
 ## Offline Installation
 
 PASCal can be also run offline using a browser as a GUI.
-This requires Python 3.9+, NumPy, Plotly and Flask.
+This requires Python 3.9 to 3.12, NumPy, Plotly and Flask.
 Full requirements (with versions) available in `pyproject.toml`.
 For the simplest use case, you can just clone or downloaded this repository, and use `pip` to install the local copy of the repository (ideally into a virtual environment of your choice):
 
