@@ -1,6 +1,4 @@
-"""This module definnput_format = orig_ext
-6
-es functions for linear, empirical or Chebyshev fitting to
+"""This module defines functions for linear, empirical or Chebyshev fitting to
 strain and volume data.
 
 """

@@ -15,9 +15,10 @@ concurrency:
 jobs:
 
   build:
-    runs-on: ubuntu-latest
+    # Python 3.9 is not available on later versions of Ubuntu
+    runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v6
       with:
         submodules: true
 
@@ -25,7 +26,7 @@ jobs:
     # while PASCal should work with any Python>=3.8 version,
     # the Azure deployment uses Python 3.9
     - name: Set up Python 3.9
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v6
       with:
         python-version: '3.9'
         cache: 'pip'
@@ -51,7 +52,7 @@ jobs:
         ls -al
 
     - name: Upload artifact for deployment
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v6
       with:
         name: PASCal - main
         path: |
@@ -70,7 +71,7 @@ jobs:
 
     steps:
       - name: Download artifact from build job
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v7
         with:
           name: PASCal - main
           path: .

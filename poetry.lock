@@ -3404,4 +3404,4 @@ test = ["beautifulsoup4", "pre-commit", "pre-commit", "pytest"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.9,<3.13"
-content-hash = "14f09de819d8cbb0aa9781718f8ef1b92569c937e97601ca3a1b164e4aace5da"
+content-hash = "4469a9009b5f4d4cecda986999bfe67df81d8544a3193cb32ef1ccafcf3f80f7"
